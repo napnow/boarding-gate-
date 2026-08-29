@@ -1,0 +1,142 @@
+:root {
+  --reader-bottom-px: 80vh;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  overflow: hidden;
+  background: #faf5f5;
+}
+
+.pass-stage {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+}
+
+.pass-canvas {
+  position: absolute;
+  inset: 0;
+}
+
+.pass-hint {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--reader-bottom-px) + 48px);
+  transform: translateX(-50%);
+  margin: 0;
+  font-size: 13px;
+  letter-spacing: 0.35em;
+  text-transform: uppercase;
+  color: #6b6862;
+  user-select: none;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.pass-hint.shimmer {
+  animation: pass-shimmer 2.4s ease-in-out infinite;
+}
+
+@keyframes pass-shimmer {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.skip-link {
+  position: absolute;
+  top: 18px;
+  right: 22px;
+  padding: 7px 18px;
+  background: transparent;
+  border: 1px solid #d8d3cf;
+  border-radius: 999px;
+  color: #6b6862;
+  font-family: inherit;
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.skip-link:hover {
+  border-color: #a09a94;
+  color: #3d3b38;
+}
+
+.pass-fade {
+  position: absolute;
+  inset: 0;
+  background: #faf5f5;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.9s ease;
+}
+
+.pass-fade.on {
+  opacity: 1;
+}
+
+.gate-done {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: #faf5f5;
+  color: #3d3b38;
+  text-align: center;
+}
+
+.gate-done h1 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.gate-done p {
+  margin: 0 0 18px;
+  font-size: 13px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #8a857f;
+}
+
+.gate-done button {
+  padding: 10px 26px;
+  background: transparent;
+  border: 1px solid #d8d3cf;
+  border-radius: 999px;
+  color: #6b6862;
+  font-family: inherit;
+  font-size: 12px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.gate-done button:hover {
+  border-color: #a09a94;
+  color: #3d3b38;
+}
